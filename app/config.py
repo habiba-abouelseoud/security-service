@@ -1,0 +1,3 @@
+API_KEY = "FAKE_KEY_FOR_DEMO_ONLY_123"
+DB_PATH = "users.db"
+DEBUG = True
