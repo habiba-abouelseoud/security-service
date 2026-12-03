@@ -42,8 +42,8 @@ def login(req: LoginRequest):
 @app.get("/users/search")
 def search_users(name: str):
     conn = get_db()
-    query = f"SELECT id, name, email FROM users WHERE name LIKE '%{name}%'"
-    rows = conn.execute(query).fetchall()
+    query = "SELECT id, name, email FROM users WHERE name LIKE ?"
+    rows = conn.execute(query, (f"%{name}%",)).fetchall()
     return [{"id": r[0], "name": r[1], "email": r[2]} for r in rows]
 
 
